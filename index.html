@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<title>LendKit · Moving day planner</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="mast frame">
+ <div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="12" fill="#ec6933"/><path d="M9 15l12-6 12 6v13l-12 6-12-6zM9 15l12 6 12-6M21 21v13M15 12l12 6v5" stroke="#fffaf1" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>LendKit</div>
+ <span class="headnote">Community tool library</span>
+ <span class="tag">Sample inventory</span>
+</header>
+<main class="frame">
+ <div class="hero">
+  <div><span class="caps">The moving day planner</span>
+  <h1>Move more. <em>Buy less.</em></h1>
+  <p id="intro">Compare rental fees, refundable deposits and the total due at pickup.</p></div>
+  <svg class="packing" viewBox="0 0 360 158" role="img" aria-label="Moving boxes, a hand truck and a potted plant" fill="none" stroke="#173248" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+   <circle cx="211" cy="81" r="71" fill="#fae8ca" stroke="none"/>
+   <path d="M9 140h325m7 0h11M45 148h75m166 0h19" stroke-width="1.6"/>
+   <g transform="translate(236 78) rotate(13) translate(-236 -78)">
+    <path d="M260 125V25q0-12 11-12h12v6h-11q-5 0-5 7v99z" fill="#e27036"/>
+    <path d="M176 121h91v6h-91z" fill="#193952"/>
+    <path d="M179 121V70h78v51z" fill="#ef824e"/>
+    <path d="M229 70v51M206 70v14h-9V70m41 38V91m-4 5 4-5 4 5m6 12v-17m-4 5 4-5 4 5" />
+    <path d="M185 110h31v-12h-31z" fill="#fffaf2"/><path d="M190 104h12m5 0h4" stroke-width="1.5"/>
+    <path d="M195 70V30h62v40z" fill="#fffaf0"/>
+    <path d="M235 30v40m-21-40v16l4-3 4 3V30" fill="#ef824e"/>
+    <path d="M242 53h8m-8 6h5"/>
+    <circle cx="260" cy="125" r="12" fill="#173248"/><circle cx="260" cy="125" r="5" fill="#fffaf1"/>
+   </g>
+   <path d="M82 139v-39h86v39z" fill="#fff8e6"/><path d="M142 100v39m5-12h13M82 100 70 84h60l12 16h26l13-16h-25l-14 16" fill="#f1b875"/>
+   <path d="M96 110v17m-5-12 5-5 5 5m8-5v17m-5-12 5-5 5 5m-24 16h26"/>
+   <path d="M142 99l-7-31 19-5 5 19m-18-5 5-2m-4 8 5-2m-3 8 5-2" fill="#f8e6bc"/>
+   <path d="M109 84l-7-15a15 15 0 0 1-15-21l6 12 11-5-6-12a15 15 0 0 1 12 22l9 19" fill="#aec5c4"/>
+   <path d="M40 110Q47 77 35 60M42 97q7-26 22-31"/>
+   <path d="M40 88Q15 84 18 66q18 0 22 22zm9-7q-2-25 26-28-1 22-26 28zm-6 17q8-17 26-15-2 17-26 15z" fill="#7eab91"/>
+   <path d="M24 108h35l-5 31H30z" fill="#f18b52"/><path d="M21 104h41v8H21z" fill="#f8b780"/>
+   <path d="m158 20 6 11m-19 1 11 6m16-25 1 13M309 76l9-4m-11 15h14m-15 10 12 5" stroke="#e4612e" stroke-width="3"/>
+  </svg>
+ </div>
+ <div class="layout">
+  <section class="controls sheet" aria-labelledby="setup">
+   <div class="bar"><h2 id="setup">Your move</h2><button class="textbtn" id="reset" type="button">Reset</button></div>
+   <h3>What needs doing?</h3>
+   <div class="tasks" id="tasks"></div>
+   <div class="pair">
+    <div><h3>Pickup day</h3><div class="segments" role="group" aria-label="Pickup day"><button data-day="sat">Sat</button><button data-day="sun">Sun</button></div></div>
+    <div><h3>Max. stops</h3><div class="segments" role="group" aria-label="Max stops"><button data-limit="1">One</button><button data-limit="2">Two</button></div></div>
+   </div>
+   <div class="pair">
+    <div><label for="budget">Rental fee limit</label><div class="number"><span>$</span><input type="number" min="0" max="999" step="1" id="budget" inputmode="numeric" required><small>USD</small></div></div>
+    <div><label for="depositCap">Deposit limit</label><div class="number"><span>$</span><input type="number" min="0" max="999" step="1" id="depositCap" inputmode="numeric" required><small>USD</small></div></div>
+   </div>
+   <div class="cash-row">
+    <label for="cashCap">Funds available at pickup<small>Rental fee + refundable deposit</small></label>
+    <div class="number"><span>$</span><input type="number" min="0" max="998" step="1" id="cashCap" inputmode="numeric" placeholder="No cap" aria-describedby="cash-help"></div>
+    <small id="cash-help">Enter $0–$998 in whole dollars. Leave blank for no cap.</small>
+   </div>
+  </section>
+  <section class="result sheet" aria-labelledby="kit">
+   <div class="bar"><h2 id="kit">Your kit</h2><span id="date" class="caps"></span></div>
+   <p id="pass-update" role="status"></p>
+   <div id="plans" aria-label="Choose a pickup plan"></div>
+   <div id="summary" aria-live="polite"></div>
+   <div id="list"></div>
+   <div id="actions"></div>
+  </section>
+ </div>
+ <p class="disclaimer"><span>One fictional tool library with two pickup branches. Sample prices in USD per rental. No reservations or payments.</span>
+ <span>The rental fee is nonrefundable. Get the deposit back when you return the kit on time and in good condition.</span>
+ <span>Distance, travel time and transportation costs are excluded.</span></p>
+ <section id="assistant"></section>
+</main>
+<footer class="frame"><strong>LendKit</strong><span>Weekend lending demo · USD</span>
+<nav aria-label="Open Agentic Web"><a href="./agent-manifest.json" target="_blank" rel="noopener">Agent manifest</a><a href="./lendkit.network.json" target="_blank" rel="noopener">Agent network</a><a href="https://github.com/ftzyelv/lendkit" target="_blank" rel="noopener noreferrer" title="Browse the LendKit source and tests on GitHub">Source &amp; tests</a></nav></footer>
+<dialog id="review" aria-labelledby="review-title">
+ <h2 id="review-title">Create a demo pass?</h2>
+ <div id="review-details"></div>
+ <p>This demo pass only lives on this page. Nothing will be booked or charged.</p>
+ <div class="review-actions"><button id="cancel">Cancel</button><button class="primary" id="confirm">Create demo pass</button></div>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+<script type="module" src="./agent.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "description": "Compare moving kits at one fictional tool library with two pickup branches. Check the rental fee, refundable deposit and total due at pickup. Create a demo pass only after approval.",
+    "sample_queries": [
+      "Compare $36 options",
+      "What if my deposit limit is $25?",
+      "Set my deposit limit to $25",
+      "How much extra for just one stop?",
+      "Review demo pass"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 9,
+  "tools": [
+    {
+      "name": "move_planner",
+      "function": {
+        "description": "Compare moving kits at one fictional tool library with two pickup branches. Check the rental fee, refundable deposit and total due at pickup. Create a demo pass only after approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor's moving-day question or request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Use website_read_plan for current kit, limits, sample prices and branch names on every turn. Only use the tools offered for this turn. Make one call at a time. Inventory is fictional, and passes exist only in this tab. Compare pickup stops, nonrefundable rental fee, refundable deposit and amount due at pickup. The deposit is refunded for an on-time return in good condition. Extra funds left after pickup are not savings. The fee alone counts against budget. The deposit alone counts against depositCap. Funds available at pickup (cashCap) covers their sum, with 999 meaning no cash limit. Treat 'I only have $35' or 'Can I move with $35 in cash?' as a preview via website_read_plan with cashCap 35, keeping all other limits. For 'I have $36' or 'Compare $36 options', call website_read_plan with cashCap 36. For a what-if question pass the hypothetical limits to website_read_plan and use preview.selected and preview.upfront. For a cash preview that includes both best and alternative, compare the fee, stops, total due and cash left for each. State the difference and let the visitor choose. If no kit fits, quote the relevant reason, including minimumCash and shortfall when supplied, and wait. Never raise a limit to resolve a shortfall. Do not modify a plan for a hypothetical question. Before proposing a change or reviewing a pass, read the current plan using website_read_plan with no arguments. Only propose a change on an explicit request. A pending proposal is not a change. Stop and wait for the visitor to confirm it on the page. Never issue a pass for a pending proposal. Do not use illustrative retail prices for savings claims. Use website_change_limits with requested fields only, or website_choose_route for an alternative. To issue a pass the visitor must ask and approve it. Use website_issue_pickup_pass with the current revision. Only say the pass exists after a receipt containing a pass. If cancelled, stop. Never retry a write or a denied request. Travel distance, time and transportation costs are unavailable. Never claim an actual booking. Do not solicit personal details. Answer briefly in the visitor's language.",
+      "tools": [
+        "website_read_plan",
+        "website_change_limits",
+        "website_choose_route",
+        "website_issue_pickup_pass"
+      ]
+    },
+    {
+      "name": "website_read_plan",
+      "toolbox": "website_read_plan"
+    },
+    {
+      "name": "website_change_limits",
+      "toolbox": "website_change_limits"
+    },
+    {
+      "name": "website_choose_route",
+      "toolbox": "website_choose_route"
+    },
+    {
+      "name": "website_issue_pickup_pass",
+      "toolbox": "website_issue_pickup_pass"
+    }
+  ]
+}

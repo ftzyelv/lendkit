@@ -1,0 +1,81 @@
+{
+  "brand": "LendKit",
+  "networks": [
+    {
+      "name": "lendkit",
+      "front_man": "move_planner",
+      "hocon": "./lendkit.network.json",
+      "description": "Compare moving kits at one fictional tool library with two pickup branches. Check the rental fee, refundable deposit and total due at pickup. Create a demo pass only after approval.",
+      "sample_queries": [
+        "Compare $36 options",
+        "What if my deposit limit is $25?",
+        "Set my deposit limit to $25",
+        "How much extra for just one stop?",
+        "Review demo pass"
+      ],
+      "tags": [
+        "community",
+        "borrowing",
+        "moving"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lendkit",
+        "front_man": "move_planner",
+        "aliases": [
+          "lendkit",
+          "move_planner"
+        ],
+        "url": "lendkit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "effects": {
+      "read": [
+        "read_plan"
+      ],
+      "write": [
+        "change_limits",
+        "choose_route"
+      ],
+      "irreversible": [
+        "issue_pickup_pass"
+      ]
+    },
+    "agentTools": [
+      "read_plan",
+      "change_limits",
+      "choose_route",
+      "issue_pickup_pass"
+    ]
+  }
+}
